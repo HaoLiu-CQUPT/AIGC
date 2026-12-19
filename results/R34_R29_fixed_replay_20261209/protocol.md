@@ -1,0 +1,3 @@
+# R29 training-grid replay
+
+Use R29's frozen per-detector grid and checkpoints for all images. Reuse the existing four fixed evaluations. For Synthbuster and Chameleon use the final R31 paired indices, verify its score file hashes, and reuse a prediction only where all eight recorded qualities match the frozen training grid. Forward the aligned original and the eight fixed JPEGs elsewhere. Check one reused row per detector and dataset by fresh inference. Compare matched R29 adaptive, R05, native and R21 scores at strict fake logit > 0. Keep all three seeds and previous group definitions. No training or external tuning.

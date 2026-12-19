@@ -1,0 +1,44 @@
+{
+  "experiment": "R04_framework_factorial",
+  "date_Asia_Shanghai": "2026-10-23",
+  "detectors": {
+    "dda": 1024,
+    "npr": 512,
+    "univfd": 768,
+    "rine4": 1024
+  },
+  "variants": [
+    "pre_x_concat",
+    "pre_x_abs",
+    "pre_x_signed",
+    "pre_no_x_concat",
+    "pre_no_x_abs",
+    "pre_no_x_signed",
+    "post_x_concat",
+    "post_x_abs",
+    "post_x_signed",
+    "post_no_x_concat",
+    "post_no_x_abs",
+    "post_no_x_signed"
+  ],
+  "seeds": [
+    20261014,
+    20261015,
+    20261016
+  ],
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "batch_size": 64,
+  "max_epochs": 500,
+  "patience": 30,
+  "workers": 32,
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261023,
+  "external_all_variants": true,
+  "primary_metric": "BACC at development-only 5% FPR threshold",
+  "auxiliary_threshold": 0.0,
+  "signed_direction": "JPEG minus VAE",
+  "historical_readonly": true
+}

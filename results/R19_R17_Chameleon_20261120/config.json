@@ -1,0 +1,151 @@
+{
+  "source": "/srv/aigc/DDA_data/eval/results/R05_dda_training_scale_20261026",
+  "external_source": "/srv/aigc/DDA_data/eval/results/A01_aigc_official_full_test_20261020",
+  "detectors": {
+    "dda": 1024,
+    "univfd": 768,
+    "rine4": 1024,
+    "fatformer": 3072,
+    "c2pclip": 768
+  },
+  "seeds": [
+    20261014,
+    20261015,
+    20261016
+  ],
+  "baseline": "tcn8_no_vae_supcon",
+  "relative_low_qualities": [
+    75,
+    70,
+    65,
+    60,
+    55,
+    50,
+    45,
+    40
+  ],
+  "qualities": [
+    95,
+    90,
+    85,
+    80,
+    75,
+    70,
+    65,
+    60,
+    55,
+    50,
+    45,
+    40
+  ],
+  "jpeg": {
+    "subsampling": 2,
+    "optimize": false,
+    "progressive": false,
+    "independent_from_same_aligned_x": true
+  },
+  "quality_gap_multipliers": [
+    1,
+    1,
+    1,
+    1.25,
+    1.5,
+    1.75,
+    2
+  ],
+  "ablations": {
+    "quality_gaps": {
+      "quality": true
+    },
+    "alpha_010": {
+      "alpha": 0.1
+    },
+    "alpha_000": {
+      "alpha": 0.0
+    },
+    "conv1_k3": {
+      "depth": 1,
+      "kernel": 3
+    },
+    "conv3_k3": {
+      "depth": 3,
+      "kernel": 3
+    },
+    "conv2_k5": {
+      "depth": 2,
+      "kernel": 5
+    },
+    "conv2_k7": {
+      "depth": 2,
+      "kernel": 7
+    },
+    "conv1_k5": {
+      "depth": 1,
+      "kernel": 5
+    },
+    "conv1_k7": {
+      "depth": 1,
+      "kernel": 7
+    },
+    "conv3_k5": {
+      "depth": 3,
+      "kernel": 5
+    },
+    "conv3_k7": {
+      "depth": 3,
+      "kernel": 7
+    },
+    "pixel_residual": {
+      "pixel": true
+    }
+  },
+  "inference_batch": {
+    "dda": 16,
+    "univfd": 16,
+    "rine4": 16,
+    "fatformer": 8,
+    "c2pclip": 32
+  },
+  "r08": "/srv/aigc/DDA_data/eval/results/R08_clip_detectors_comparison_20261104",
+  "experiment": "R19_R17_Chameleon_20261120",
+  "r17": "/srv/aigc/DDA_data/eval/results/R17_tcn8_controlled_ablation_20261118",
+  "r15": "/srv/aigc/DDA_data/eval/results/R15_synthbuster_frozen_comparison_20261113",
+  "scalers": [
+    "r16"
+  ],
+  "variants": [
+    "r16_quality_gaps",
+    "r16_alpha_010",
+    "r16_alpha_000",
+    "r16_conv1_k3",
+    "r16_conv3_k3",
+    "r16_conv2_k5",
+    "r16_conv2_k7",
+    "r16_conv1_k5",
+    "r16_conv1_k7",
+    "r16_conv3_k5",
+    "r16_conv3_k7",
+    "r16_pixel_residual"
+  ],
+  "gpu_pool": [
+    1,
+    2,
+    3,
+    5,
+    0,
+    4,
+    7,
+    6
+  ],
+  "primary_scope": "dda_development_disjoint",
+  "training": false,
+  "archive": "/srv/aigc/Chameleon_R19_input/Chameleon.zip",
+  "shard_size": 1536,
+  "detector_cost": {
+    "dda": 2.3,
+    "fatformer": 2.3,
+    "rine4": 1.0,
+    "univfd": 1.1,
+    "c2pclip": 1.0
+  }
+}

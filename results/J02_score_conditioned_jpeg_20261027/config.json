@@ -1,0 +1,16 @@
+{
+  "experiment": "J02_score_conditioned_jpeg_20261027",
+  "detectors": ["dda", "univfd", "rine4"],
+  "qualities": [0, 95, 90, 80, 60, 40],
+  "seed": 20261027,
+  "bootstrap": 2000,
+  "target_per_class_generator": 100,
+  "genimage_conditions": ["source", "common_J90"],
+  "lr_C": 1.0,
+  "lr_max_iter": 2000,
+  "matched_caliper_sigma": 0.1,
+  "matched_min_pairs": 20,
+  "max_new_forwards_per_detector": 20800,
+  "max_jpeg_encodes": 17600,
+  "gpu_map": {"dda": 4, "univfd": 5, "rine4": 6}
+}

@@ -1,0 +1,15 @@
+{
+  "experiment": "R25_AIGIBench_R21_frozen_20261129",
+  "sample_batch": 6,
+  "shard_rows": 128,
+  "detector_gpus": {
+    "dda": 0,
+    "univfd": 1,
+    "rine4": 2,
+    "fatformer": 3,
+    "c2pclip": 6
+  },
+  "old_gpus": [
+    5
+  ]
+}

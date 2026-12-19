@@ -1,0 +1,16 @@
+{
+  "experiment": "R26_R21_Synthbuster_Chameleon_20261129",
+  "reference_tools": "R25_AIGIBench_R21_frozen_20261129",
+  "synthbuster": "R15_synthbuster_frozen_comparison_20261113",
+  "synthbuster_scope": "R18_R17_Synthbuster_20261119",
+  "chameleon": "R19_R17_Chameleon_20261120",
+  "scope": "dda_development_disjoint",
+  "detectors": ["dda", "univfd", "rine4", "fatformer", "c2pclip"],
+  "seeds": [20261014, 20261015, 20261016],
+  "variants": ["fixed", "feature_first"],
+  "gpu_pool": [1, 2, 6, 3, 0],
+  "parallel_new": 4,
+  "old_workers": 1,
+  "shard_rows": 128,
+  "sample_batch": 6
+}

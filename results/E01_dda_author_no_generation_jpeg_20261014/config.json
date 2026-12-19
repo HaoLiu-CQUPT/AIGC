@@ -1,0 +1,41 @@
+{
+  "protocol": "E00-v1-aligned",
+  "detector": "dda_author",
+  "checkpoint_sha256": "b27a31d39374803ddeff02bfabb2be76e190b04300490cddfafb24f683f37e3e",
+  "preprocess_sha256": "fc6c79b11c0b930105699f7402ce17e637893eb9974827e5c3d06623dcbdc5b9",
+  "fold_sha256": "efb4007e61ebcfa69f4fb3e4687e08ac0db70af688aa081d0a1d4bc8958c9cbe",
+  "seed": 20261014,
+  "batch_size": 16,
+  "device": "cuda:2",
+  "dtype": "float32; no autocast; frozen eval",
+  "vae_calls": 0,
+  "jpeg": {
+    "quality": 80,
+    "subsampling": 2,
+    "optimize": false,
+    "progressive": false
+  },
+  "duplicate_screen": {
+    "views": [
+      "full",
+      "aligned"
+    ],
+    "phash_hamming_max": 8,
+    "dhash_hamming_max": 6,
+    "confirmation": "64x64 RGB RMSE <= 12 and grayscale SSIM >= 0.98; ambiguous candidates reviewed before training"
+  },
+  "smoke": "four IDs per source group sorted by SHA256(E01-smoke|ID), plus four changed-geometry Real; checks only finite outputs, coverage, strict checkpoint load and tensor reuse, no smoke AUC",
+  "LR": {
+    "C": 1,
+    "solver": "liblinear",
+    "class_weight": "balanced",
+    "max_iter": 5000,
+    "scaler": "StandardScaler fit on training only"
+  },
+  "calibration": "4 inner grouped OOF Real within outer training; target 5%; score>threshold",
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261014,
+    "unit": "base_id; paired identical resamples, shared Real"
+  }
+}

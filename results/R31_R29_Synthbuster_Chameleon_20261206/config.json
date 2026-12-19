@@ -1,0 +1,7 @@
+{
+  "experiment": "R31_R29_Synthbuster_Chameleon_20261206",
+  "datasets": ["synthbuster", "chameleon"],
+  "gpu_pool": [0, 1, 2, 3, 6, 4, 5, 7],
+  "batch": 32,
+  "scope": "dda_development_disjoint"
+}

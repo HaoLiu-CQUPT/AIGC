@@ -1,0 +1,20 @@
+{
+  "detectors": ["univfd", "rine4"],
+  "seeds": [20261014, 20261015, 20261016],
+  "variants": ["one_swap_robust_head"],
+  "upstream": "R21_adaptive_jpeg8_20261124",
+  "split_seed": 20261127,
+  "shuffle_seed": 20261128,
+  "bootstrap_seed": 20261129,
+  "max_epochs": 80,
+  "patience": 15,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "supcon_max": 0.1,
+  "supcon_ramp_epochs": 30,
+  "shuffle_repeats": 32,
+  "bootstrap_repeats": 4000,
+  "minimum_bacc_gain": 0.005,
+  "gpu_pool": [1, 2, 3, 0, 6, 5, 4, 7]
+}

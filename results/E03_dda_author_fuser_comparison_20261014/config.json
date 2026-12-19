@@ -1,0 +1,20 @@
+{
+  "experiment": "E03",
+  "protocol": "E00-v1-aligned",
+  "host": "compute.example.invalid",
+  "features": ["z_x", "z_J80-z_x", "z_J80R21-z_J80"],
+  "cache_sha256": "cd2954b7e5f00f5e5a4ff9e153def4ce708eac52a5a81fd53f943e631a6c793b",
+  "fold_sha256": "efb4007e61ebcfa69f4fb3e4687e08ac0db70af688aa081d0a1d4bc8958c9cbe",
+  "early_stop_sha256": "76b683df0dedb102af564eae28203600729ef11f36f55786f0570cdc0ebb7c97",
+  "LR_C": [0.1, 1, 10],
+  "RF": {"n_estimators": 300, "max_depth": [3, 6], "min_samples_leaf": [10, 30], "oob_score": false},
+  "MLP": {"width": [16, 32], "weight_decay": [0.0001, 0.01], "activation": "ReLU", "output": "single scalar pre-sigmoid", "optimizer": "Adam", "learning_rate": 0.001, "batch_size": 64, "max_epochs": 500, "patience": 30, "min_delta": 0, "early_stop_objective": "weighted BCE with fit-set class weights, normalized by validation weights", "outer_epoch": "nearest integer median of four selected-config inner epochs, half rounds upward", "restart": "probe discarded; complete inner or outer training refit from scratch"},
+  "class_weight": "training n/(2*n_class); no family weighting",
+  "seeds": [20261014, 20261015, 20261016],
+  "selection": "mean of 4 inner generator-macro AUC; exact ties first enumerated configuration",
+  "score": {"LR": "decision_function", "RF": "predict_proba Fake", "MLP": "pre-sigmoid scalar fusion output", "B0": "direct cached detector logit"},
+  "calibration": "selected config inner OOF Real only; score>threshold; order statistic empirical FPR<=5%",
+  "bootstrap": {"replicates": 2000, "unit": "base_id", "shared_draws": true, "seed": 20261014, "interpretation": "fixed OOF predictions content-sampling uncertainty; no retraining uncertainty"},
+  "compute": "CPU, four worker processes, one math thread each; no detector or VAE load",
+  "scope": "E03 only; no new images, q search, external test, full-development deployment calibration, or subsequent experiment"
+}

@@ -1,0 +1,22 @@
+{
+  "experiment": "A01",
+  "date_Asia_Shanghai": "2026-10-19",
+  "compute_host": "compute.example.invalid",
+  "detectors": {"dda": 1024, "npr": 512, "univfd": 768, "rine4": 1024},
+  "methods": ["B0_raw_aligned", "Hx_LR", "S_X", "S_J", "S_V", "S_R", "D_R", "B0_raw_full"],
+  "seeds": [20261014, 20261015, 20261016],
+  "outer_folds": 5,
+  "model_count_learning_outer": 320,
+  "test_model_selection": false,
+  "test_scaler_fit": false,
+  "test_threshold_tuning": false,
+  "metric_aggregation": "mean of five outer model metrics per seed, then mean of all three seeds; LR five deterministic outer only; no prediction ensemble",
+  "bootstrap": {"replicates": 2000, "seed": 20261019, "unit": "external content component", "shared_all_models": true},
+  "stable_id": "A01_ + SHA256(UTF8 complete ZIP relative path)",
+  "vae_seed": "integer first eight hexadecimal digits of SHA256(stable_id)",
+  "image_contract": {"EXIF": "exif_transpose", "color": "RGB", "alignment": "center crop to multiples of eight, shared coordinates", "JPEG_quality": 80, "JPEG_subsampling": 2, "JPEG_optimize": false, "JPEG_progressive": false, "VAE": "SD2.1 frozen historical weights/config", "posterior": "sample", "VAE_dtype": "float16", "uint8": "truncate", "R21_format": "PNG, no post JPEG"},
+  "budget_before_complete_data_inventory": {"N": null, "VAE_max": "N", "JPEG_max": "N", "aligned_detector_single_image_forwards_max": "12*N", "full_B0_forwards_max": "4*N", "exact_tensor_reuse": true},
+  "reload": {"binary_predictions_atol": 0, "binary_predictions_rtol": 0, "text_predictions_atol": 1e-12, "text_predictions_rtol": 0},
+  "test_scope_and_component_freeze": "PENDING official complete archive access; no test performance permitted before freeze",
+  "follow_on_experiments": false
+}

@@ -1,0 +1,124 @@
+{
+  "experiment": "R01",
+  "protocol": "E00-v1-aligned",
+  "host": "compute.example.invalid",
+  "date_Asia_Shanghai": "2026-10-17",
+  "detectors": [
+    "npr",
+    "univfd",
+    "rine4"
+  ],
+  "branches": [
+    "x",
+    "J80",
+    "R21",
+    "J80R21"
+  ],
+  "dimensions": {
+    "npr": 512,
+    "univfd": 768,
+    "rine4": 1024
+  },
+  "variants": {
+    "Learned_X_control": [
+      0,
+      0,
+      0
+    ],
+    "Learned_JPEG_only": [
+      0,
+      1,
+      0
+    ],
+    "Learned_VAE_only": [
+      0,
+      0,
+      2
+    ],
+    "Learned_R_full": [
+      0,
+      1,
+      2
+    ],
+    "Learned_JR_full": [
+      0,
+      1,
+      3
+    ]
+  },
+  "projection_dimension": 32,
+  "relation_dimension_each": 16,
+  "fusion": [
+    32,
+    16,
+    1
+  ],
+  "activation": "ReLU",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "batch_size": 64,
+  "max_epochs": 500,
+  "patience": 30,
+  "min_delta": 0,
+  "seeds": [
+    20261014,
+    20261015,
+    20261016
+  ],
+  "loss": "fit-class n/(2*n_class) BCE; early-stop sum weighted loss / sum weights from fit counts",
+  "scaler": "shared StandardScaler fitted on actual three input slots in fit rows only; re-fit each probe/inner/outer",
+  "epoch_rule": "explicit E03 content stop groups; discard probe; full inner refit; outer median four best epochs round half up",
+  "old_C_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "old_C_selection": "mean 4-inner-fold per-generator macro AUC; exact tie lower C",
+  "old_formula_epsilon": 1e-08,
+  "old_formula": "[sx,sJ-sx,sT-sJ,(sx-sJ)/(sT-sJ+1e-8),1[sJ<sx<sT],min(sx-sJ,sT-sx)]",
+  "LR": {
+    "C_fixed": 1,
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "solver": "liblinear",
+    "max_iter": 5000,
+    "random_state": 20261014
+  },
+  "threshold": "outer-training four-inner-OOF Real; sort[n-1-floor(.05*n)]; strict score>threshold",
+  "bootstrap": {
+    "replicates": 2000,
+    "unit": "base_id",
+    "reuse": "trusted R00/E03 archive hash verified before object IDs; no resampling",
+    "all_detectors_methods_seeds_same_draws": true
+  },
+  "extraction": {
+    "device": "cuda:6",
+    "batch_size_NPR": 1,
+    "batch_size_other": 16,
+    "float32": true,
+    "autocast": false,
+    "tf32": false,
+    "forward_budget_each": 9028,
+    "forward_budget_total": 27084,
+    "native_head_replay_atol": 0,
+    "native_head_replay_rtol": 0,
+    "legacy_raw_reuse": false,
+    "legacy_raw_reuse_reason": "no validated h cache; fresh h and raw together within budget; RINE forced full float32 explicitly unlike possible historical CUDA fp16 CLIP",
+    "VAE_calls": 0,
+    "image_encoding_calls": 0
+  },
+  "training": {
+    "device": "cpu",
+    "workers": 4,
+    "threads_per_worker": 1,
+    "deterministic": true,
+    "learning_model_fits_total": 2025
+  },
+  "fold_sha256": "efb4007e61ebcfa69f4fb3e4687e08ac0db70af688aa081d0a1d4bc8958c9cbe",
+  "early_stop_sha256": "76b683df0dedb102af564eae28203600729ef11f36f55786f0570cdc0ebb7c97",
+  "E01_cache_sha256": "cd2954b7e5f00f5e5a4ff9e153def4ce708eac52a5a81fd53f943e631a6c793b",
+  "scope": "development evidence only; all historical archives read-only; no external scoring or follow-on experiment"
+}

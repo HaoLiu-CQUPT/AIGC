@@ -1,0 +1,23 @@
+# Only track source, documentation and experiment configurations by default.
+*
+!*/
+!.gitignore
+!.gitattributes
+!*.py
+!*.md
+!config.json
+!protocol_config.json
+__pycache__/
+.venv/
+venv/
+data/
+datasets/
+cache/
+checkpoints/
+weights/
+outputs/
+tmp/
+.env*
+*_transport.py
+ssh_*.py
+remote_exec.py

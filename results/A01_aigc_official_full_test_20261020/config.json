@@ -1,0 +1,130 @@
+{
+  "experiment": "A01",
+  "continuation_of": "/srv/aigc/DDA_data/eval/results/A01_aigc_official_full_test_20261019",
+  "date_Asia_Shanghai": "2026-10-20",
+  "host": "compute.example.invalid",
+  "detectors": {
+    "dda": 1024,
+    "npr": 512,
+    "univfd": 768,
+    "rine4": 1024
+  },
+  "methods": [
+    "B0_raw_aligned",
+    "Hx_LR",
+    "S_X",
+    "S_J",
+    "S_V",
+    "S_R",
+    "D_R",
+    "B0_raw_full"
+  ],
+  "seeds": [
+    20261014,
+    20261015,
+    20261016
+  ],
+  "outer_folds": 5,
+  "learning_outer_models": 320,
+  "devices": {
+    "vae": "cuda:1",
+    "dda": "cuda:2",
+    "npr": "cuda:7",
+    "univfd": "cuda:6",
+    "rine4": "cuda:5"
+  },
+  "device_uuids": {
+    "vae": "GPU-EXAMPLE-0",
+    "dda": "GPU-EXAMPLE-1",
+    "npr": "GPU-EXAMPLE-2",
+    "univfd": "GPU-EXAMPLE-3",
+    "rine4": "GPU-EXAMPLE-4"
+  },
+  "resource_selection": "five least-busy GPUs with >=24000 MiB free at image lock; no experiment performance used",
+  "native_forward_batch_sizes": {
+    "dda": 16,
+    "npr": 4,
+    "univfd": 16,
+    "rine4": 16
+  },
+  "NPR_batches": "grouped by native spatial shape",
+  "vae_batch_size": 1,
+  "native_dtype": "float32, frozen eval, TF32 false",
+  "response_dtype": "float32; CPU one thread; historical own scalers",
+  "image_contract": {
+    "EXIF": "exif_transpose before aligned image construction",
+    "color": "RGB",
+    "alignment": "center crop to multiples of eight with floor offsets",
+    "JPEG80": {
+      "subsampling": 2,
+      "optimize": false,
+      "progressive": false
+    },
+    "VAE": "frozen historical SD2.1",
+    "posterior": "sample",
+    "seed": "int(SHA256(stable_id)[:8],16)",
+    "dtype": "float16",
+    "normalization_operation_order": "(x.to(float16)/255)*2-1",
+    "latent_scaling": "multiply then divide original scaling factor",
+    "quantization": "((decoded.float().clamp(-1,1)+1)/2*255).numpy().clip(0,255).astype(uint8); truncate",
+    "R21": "PNG, no post JPEG; no tiling, mode, padding or rounding changes"
+  },
+  "stable_id": "A01_ + SHA256(UTF8 complete ZIP relative path)",
+  "N": 152598,
+  "generators": [
+    "ADM",
+    "DALLE2",
+    "Glide",
+    "Midjourney",
+    "VQDM",
+    "biggan",
+    "cyclegan",
+    "gaugan",
+    "progan",
+    "sd_xl",
+    "stable_diffusion_v_1_4",
+    "stable_diffusion_v_1_5",
+    "stargan",
+    "stylegan",
+    "stylegan2",
+    "whichfaceisreal",
+    "wukong"
+  ],
+  "budget": {
+    "source_decode_files": 152598,
+    "VAE_single_image_calls_max": 152598,
+    "JPEG_encodes_max": 152598,
+    "aligned_native_single_image_forwards_max": 1831176,
+    "full_native_single_image_forwards_max": 610392,
+    "all_forward_smoke_included": true,
+    "legacy_and_within_TEST_exact_tensor_reuse": true,
+    "unique_aligned_source_pixels": 148158,
+    "aligned_RGB_raster_bytes": 97634894976,
+    "unique_aligned_RGB_raster_bytes": 95956907136,
+    "feature_float32_array_bytes": 8125538304,
+    "space_note": "Source ZIP/chunks retained; decoded source 36.55 GB. PNG storage depends on compression; reserve raw RGB sizes plus JPEG, feature/statistic and 40 GB margin."
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261019,
+    "unit": "external content component",
+    "shared_all_models_detectors": true,
+    "RNG": "NumPy default_rng PCG64 multinomial(G,1/G), batches of 32"
+  },
+  "main_effective_set": "Within each detector require finite x/J80/R21/full logits and native h; all methods use the same intersection. Native baselines additionally report all available legal images.",
+  "aggregation": "mean own five outer model metrics within seed, then mean all three seeds; LR deterministic five only; B0 one ranking with five threshold views; no prediction ensemble",
+  "thresholds": "each archived outer own training inner-OOF Real threshold; strict score>threshold; B0 full threshold0 explicitly original default",
+  "test_training": false,
+  "test_scaler_fit": false,
+  "test_parameter_selection": false,
+  "test_threshold_tuning": false,
+  "reload": {
+    "DEV_scores": "bitwise equal to historical binary records",
+    "external_scores": "bitwise equal with identical original shard batch shapes",
+    "threshold_atol": 1e-12,
+    "threshold_rtol": 0
+  },
+  "near_duplicate_screen": "pHash<=4 via 5 partitions, dHash<=4, aspect ratio difference<=2%, 64x64 RGB RMSE<=12 and grayscale SSIM>=.98",
+  "semantic_independence_proven": false,
+  "follow_on_experiments": false
+}

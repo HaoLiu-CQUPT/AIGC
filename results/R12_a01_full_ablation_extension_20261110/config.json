@@ -1,0 +1,134 @@
+{
+  "experiment": "R12_a01_full_ablation_extension_20261110",
+  "source": "/srv/aigc/DDA_data/eval/results/R05_dda_training_scale_20261026",
+  "external_source": "/srv/aigc/DDA_data/eval/results/A01_aigc_official_full_test_20261020",
+  "detectors": {
+    "dda": 1024,
+    "fatformer": 3072,
+    "c2pclip": 768
+  },
+  "qualities": [
+    95,
+    90,
+    85,
+    80,
+    75,
+    70,
+    65,
+    60,
+    55,
+    50,
+    45,
+    40
+  ],
+  "train_target": 50000,
+  "validation_target": 5000,
+  "calibration_used": false,
+  "seeds": [
+    20261014,
+    20261015,
+    20261016
+  ],
+  "variants": [
+    "concat12_bce",
+    "tcn12_raw_bce",
+    "tcn12_no_vae_bce",
+    "tcn12_supcon",
+    "tcn12_relative",
+    "tcn12_both",
+    "tcn8_bce",
+    "tcn8_relative",
+    "tcn8_supcon",
+    "tcn8_both"
+  ],
+  "primary_variant": "tcn12_bce",
+  "max_epochs": 500,
+  "patience": 30,
+  "selection": "maximum validation BACC at fake logit>0; tie lower classification BCE; tie earlier epoch",
+  "early_stopping": "30 epochs without strictly higher validation BACC; BCE ties do not reset patience",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "batch_size": 64,
+  "scheduler": null,
+  "scaler": "fit each detector once on train x/J80/R21 features only, shared across all variants; no validation/calibration fit",
+  "contrast_weight_max_each": 0.1,
+  "contrast_ramp_epochs": 30,
+  "contrast_weight": "0.1*min(1,(epoch-1)/30) per active contrast loss",
+  "supcon_temperature": 0.1,
+  "relative_margin": 0.1,
+  "jpeg": {
+    "subsampling": 2,
+    "optimize": false,
+    "progressive": false,
+    "independent_from_same_aligned_x": true
+  },
+  "gpu_pool": [
+    5,
+    6,
+    4,
+    3
+  ],
+  "external_evaluation": "A01 only after all development weights freeze",
+  "reused_variants": [
+    "single_j80",
+    "tcn12_bce"
+  ],
+  "relative_low_qualities": [
+    75,
+    70,
+    65,
+    60,
+    55,
+    50,
+    45,
+    40
+  ],
+  "paired_controls": {
+    "single_j80": [
+      "R05_frozen_old_framework"
+    ],
+    "concat12_bce": [
+      "single_j80"
+    ],
+    "tcn12_bce": [
+      "single_j80",
+      "concat12_bce"
+    ],
+    "tcn12_raw_bce": [
+      "tcn12_bce"
+    ],
+    "tcn12_supcon": [
+      "tcn12_bce"
+    ],
+    "tcn12_relative": [
+      "tcn12_bce"
+    ],
+    "tcn12_both": [
+      "tcn12_supcon",
+      "tcn12_relative"
+    ],
+    "tcn12_no_vae_bce": [
+      "tcn12_bce"
+    ],
+    "tcn8_bce": [
+      "tcn12_bce"
+    ],
+    "tcn8_relative": [
+      "tcn12_relative",
+      "tcn8_bce"
+    ],
+    "tcn8_supcon": [
+      "tcn12_supcon",
+      "tcn8_bce"
+    ],
+    "tcn8_both": [
+      "tcn12_both",
+      "tcn8_supcon",
+      "tcn8_relative"
+    ]
+  },
+  "r08": "/srv/aigc/DDA_data/eval/results/R08_clip_detectors_comparison_20261104",
+  "r09": "/srv/aigc/DDA_data/eval/results/R09_dda_npr_r07_extension_20261105",
+  "r09_a01": "/srv/aigc/DDA_data/eval/results/R09_A01_external_comparison_20261105"
+}

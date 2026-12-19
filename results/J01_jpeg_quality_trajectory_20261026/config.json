@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-26",
+  "detectors": [
+    "dda",
+    "npr",
+    "univfd",
+    "rine4"
+  ],
+  "qualities": [
+    0,
+    95,
+    90,
+    80,
+    60,
+    40
+  ],
+  "development_N": 2257,
+  "external_target_per_generator_per_class": 200,
+  "external_generators": 17,
+  "seed": 20261026,
+  "bootstrap_replicates": 2000,
+  "gpu_lanes": {
+    "3": [
+      "dda",
+      "univfd"
+    ],
+    "4": [
+      "npr",
+      "rine4"
+    ]
+  },
+  "training_calls": 0,
+  "VAE_calls": 0
+}

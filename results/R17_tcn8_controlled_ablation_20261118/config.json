@@ -1,0 +1,181 @@
+{
+  "experiment": "R17_tcn8_controlled_ablation_20261118",
+  "source": "/srv/aigc/DDA_data/eval/results/R05_dda_training_scale_20261026",
+  "external_source": "/srv/aigc/DDA_data/eval/results/A01_aigc_official_full_test_20261020",
+  "detectors": {
+    "dda": 1024,
+    "univfd": 768,
+    "rine4": 1024,
+    "fatformer": 3072,
+    "c2pclip": 768
+  },
+  "qualities": [
+    95,
+    90,
+    85,
+    80,
+    75,
+    70,
+    65,
+    60,
+    55,
+    50,
+    45,
+    40
+  ],
+  "train_target": 50000,
+  "validation_target": 5000,
+  "calibration_used": false,
+  "seeds": [
+    20261014,
+    20261015,
+    20261016
+  ],
+  "variants": [
+    "r13_quality_gaps",
+    "r16_quality_gaps",
+    "r13_alpha_010",
+    "r16_alpha_010",
+    "r13_alpha_000",
+    "r16_alpha_000",
+    "r13_conv1_k3",
+    "r16_conv1_k3",
+    "r13_conv3_k3",
+    "r16_conv3_k3",
+    "r13_conv2_k5",
+    "r16_conv2_k5",
+    "r13_conv2_k7",
+    "r16_conv2_k7",
+    "r13_conv1_k5",
+    "r16_conv1_k5",
+    "r13_conv1_k7",
+    "r16_conv1_k7",
+    "r13_conv3_k5",
+    "r16_conv3_k5",
+    "r13_conv3_k7",
+    "r16_conv3_k7",
+    "r13_pixel_residual",
+    "r16_pixel_residual"
+  ],
+  "primary_variant": "tcn8_no_vae_supcon",
+  "max_epochs": 500,
+  "patience": 30,
+  "selection": "maximum validation BACC at fake logit>0; tie lower classification BCE; tie earlier epoch",
+  "early_stopping": "30 epochs without strictly higher validation BACC; BCE ties do not reset patience",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "batch_size": 64,
+  "scheduler": null,
+  "scaler": "Reuse the verified per-detector R13 and R16 statistics separately",
+  "contrast_weight_max_each": 0.1,
+  "contrast_ramp_epochs": 30,
+  "contrast_weight": "0.1*min(1,(epoch-1)/30) per active contrast loss",
+  "supcon_temperature": 0.1,
+  "relative_margin": 0.1,
+  "jpeg": {
+    "subsampling": 2,
+    "optimize": false,
+    "progressive": false,
+    "independent_from_same_aligned_x": true
+  },
+  "gpu_pool": [
+    1,
+    2,
+    3,
+    5,
+    4,
+    7,
+    0,
+    6
+  ],
+  "external_evaluation": "A01 historical common and GenImage DDA-development-disjoint, after complete development freeze; pair against same-scaler unchanged TCN8",
+  "relative_low_qualities": [
+    75,
+    70,
+    65,
+    60,
+    55,
+    50,
+    45,
+    40
+  ],
+  "r08": "/srv/aigc/DDA_data/eval/results/R08_clip_detectors_comparison_20261104",
+  "r09": "/srv/aigc/DDA_data/eval/results/R09_dda_npr_r07_extension_20261105",
+  "r09_a01": "/srv/aigc/DDA_data/eval/results/R09_A01_external_comparison_20261105",
+  "r07": "/srv/aigc/DDA_data/eval/results/R07_multijpeg_contrastive_20261103",
+  "r07_a01": "/srv/aigc/DDA_data/eval/results/R07_A01_external_comparison_20261104",
+  "r11": "/srv/aigc/DDA_data/eval/results/R11_controlled_ablation_20261109_v2",
+  "r12": "/srv/aigc/DDA_data/eval/results/R12_a01_full_ablation_extension_20261110",
+  "r13": "/srv/aigc/DDA_data/eval/results/R13_a01_no_vae_supcon_20261110",
+  "r14": "/srv/aigc/DDA_data/eval/results/R14_a01_genimage_six_metrics",
+  "r10": "/srv/aigc/DDA_data/eval/results/R10_GenImage_frozen_comparison_20261105",
+  "r16": "/srv/aigc/DDA_data/eval/results/R16_active_view_scaler_20261117",
+  "scalers": [
+    "r13",
+    "r16"
+  ],
+  "baseline": "tcn8_no_vae_supcon",
+  "quality_gap_multipliers": [
+    1,
+    1,
+    1,
+    1.25,
+    1.5,
+    1.75,
+    2
+  ],
+  "ablations": {
+    "quality_gaps": {
+      "quality": true
+    },
+    "alpha_010": {
+      "alpha": 0.1
+    },
+    "alpha_000": {
+      "alpha": 0.0
+    },
+    "conv1_k3": {
+      "depth": 1,
+      "kernel": 3
+    },
+    "conv3_k3": {
+      "depth": 3,
+      "kernel": 3
+    },
+    "conv2_k5": {
+      "depth": 2,
+      "kernel": 5
+    },
+    "conv2_k7": {
+      "depth": 2,
+      "kernel": 7
+    },
+    "conv1_k5": {
+      "depth": 1,
+      "kernel": 5
+    },
+    "conv1_k7": {
+      "depth": 1,
+      "kernel": 7
+    },
+    "conv3_k5": {
+      "depth": 3,
+      "kernel": 5
+    },
+    "conv3_k7": {
+      "depth": 3,
+      "kernel": 7
+    },
+    "pixel_residual": {
+      "pixel": true
+    }
+  },
+  "inference_batch": {
+    "dda": 16,
+    "univfd": 16,
+    "rine4": 16,
+    "fatformer": 8,
+    "c2pclip": 32
+  }
+}

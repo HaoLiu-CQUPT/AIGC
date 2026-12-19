@@ -1,0 +1,8 @@
+{
+  "experiment": "R30_R29_three_external_20261204",
+  "datasets": ["genimage", "aiginow", "aigibench"],
+  "gpu_pool": [2, 3, 6, 0, 1, 4, 5, 7],
+  "shard_rows": 384,
+  "batch": {"genimage": 48, "aigibench": 24, "aiginow": 16},
+  "aiginow_archive": "/srv/aigc/AIGI-Now/AIGI-Now.tar.gz"
+}

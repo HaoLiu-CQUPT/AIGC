@@ -1,0 +1,77 @@
+{
+  "protocol_version": "E00-v1-aligned",
+  "status": "REGISTERED_ONLY_NO_EXPERIMENT_EXECUTION",
+  "development_images": 2257,
+  "base_groups": 2010,
+  "paths_fixed_by": "development_ids.csv and development_branch_hashes.csv",
+  "crop_control_images": 363,
+  "posterior": "sample",
+  "seed": "int(SHA256(id)[:8],16), per-image GPU generator",
+  "vae_dtype": "float16",
+  "quantization": "clip then uint8 truncate; preserve archived R PNG",
+  "jpeg": {
+    "quality": 80,
+    "subsampling": 2,
+    "optimize": false,
+    "progressive": false,
+    "library": "Pillow; record codec version"
+  },
+  "baselines": {
+    "B0_raw": "full original raw ranking; additionally aligned raw ranking where used",
+    "B0_LR": [
+      "z_x_aligned"
+    ],
+    "BJ": [
+      "z_x_aligned",
+      "z_J80_aligned-z_x_aligned"
+    ],
+    "BJR": [
+      "z_x_aligned",
+      "z_J80_aligned-z_x_aligned",
+      "z_J80R21-z_J80_aligned"
+    ]
+  },
+  "fixed_LR": {
+    "scaler": "training-only StandardScaler",
+    "penalty": "l2",
+    "C": 1,
+    "class_weight": "balanced",
+    "solver": "liblinear",
+    "max_iter": 5000,
+    "random_state": 20261014
+  },
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "fold_file_sha256": "efb4007e61ebcfa69f4fb3e4687e08ac0db70af688aa081d0a1d4bc8958c9cbe",
+  "early_stop_file_sha256": "76b683df0dedb102af564eae28203600729ef11f36f55786f0570cdc0ebb7c97",
+  "model_seeds": [
+    20261014,
+    20261015,
+    20261016
+  ],
+  "q_grid": [
+    95,
+    90,
+    80,
+    70,
+    50
+  ],
+  "calibration": {
+    "target_FPR": 0.05,
+    "comparison": "score > threshold",
+    "independent_set_verified": false,
+    "fallback": "training-side grouped OOF Real only; development calibration; no test FPR guarantee",
+    "one_percent_tail": "insufficient development Real; report counts and uncertainty"
+  },
+  "new_blind_pool_verified": false,
+  "legacy_manifest": "missing_scores_legacy_full_xJ.csv; alternatives not additive",
+  "execution_host_for_future_experiments": "compute.example.invalid",
+  "prohibited_in_E00": [
+    "training",
+    "inference/scoring",
+    "image generation",
+    "downloading models",
+    "remote experiment launch",
+    "final evaluation"
+  ]
+}

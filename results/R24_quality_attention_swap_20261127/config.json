@@ -1,0 +1,8 @@
+{
+  "reference": "R23_feature_swap_selector_20261127",
+  "detectors": ["univfd", "rine4"],
+  "seeds": [20261014, 20261015, 20261016],
+  "variants": ["quality_axis_self_attention"],
+  "attention_heads": 4,
+  "attention_dropout": 0
+}

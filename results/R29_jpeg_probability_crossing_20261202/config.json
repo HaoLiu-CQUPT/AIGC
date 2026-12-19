@@ -1,0 +1,105 @@
+{
+  "experiment": "R29_jpeg_probability_crossing_20261202",
+  "source": "/srv/aigc/DDA_data/eval/results/R05_dda_training_scale_20261026",
+  "external_source": "/srv/aigc/DDA_data/eval/results/A01_aigc_official_full_test_20261020",
+  "r07": "/srv/aigc/DDA_data/eval/results/R07_multijpeg_contrastive_20261103",
+  "r07_a01": "/srv/aigc/DDA_data/eval/results/R07_A01_external_comparison_20261104",
+  "r08": "/srv/aigc/DDA_data/eval/results/R08_clip_detectors_comparison_20261104",
+  "r09": "/srv/aigc/DDA_data/eval/results/R09_dda_npr_r07_extension_20261105",
+  "r09_a01": "/srv/aigc/DDA_data/eval/results/R09_A01_external_comparison_20261105",
+  "r10": "/srv/aigc/DDA_data/eval/results/R10_GenImage_frozen_comparison_20261105",
+  "r11": "/srv/aigc/DDA_data/eval/results/R11_controlled_ablation_20261109_v2",
+  "r13": "/srv/aigc/DDA_data/eval/results/R13_a01_no_vae_supcon_20261110",
+  "r16": "/srv/aigc/DDA_data/eval/results/R16_active_view_scaler_20261117",
+  "r17": "/srv/aigc/DDA_data/eval/results/R17_tcn8_controlled_ablation_20261118",
+  "r20": "/srv/aigc/DDA_data/eval/results/R20_normalized_quality_coordinates_20261123",
+  "detectors": {
+    "univfd": 768,
+    "rine4": 1024,
+    "dda": 1024,
+    "fatformer": 3072,
+    "c2pclip": 768
+  },
+  "inference_batch": {
+    "univfd": 32,
+    "rine4": 32,
+    "dda": 32,
+    "fatformer": 16,
+    "c2pclip": 32
+  },
+  "seeds": [
+    20261014,
+    20261015,
+    20261016
+  ],
+  "variants": [
+    "crossing_fixed_train"
+  ],
+  "fixed_qualities": [
+    75,
+    70,
+    65,
+    60,
+    55,
+    50,
+    45,
+    40
+  ],
+  "datasets": {
+    "a01": "historical_common"
+  },
+  "gpu_pool": [
+    2,
+    3,
+    6,
+    0,
+    1,
+    5,
+    4,
+    7
+  ],
+  "max_epochs": 500,
+  "patience": 30,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "supcon_max": 0.1,
+  "supcon_ramp_epochs": 30,
+  "supcon_temperature": 0.1,
+  "policy_weight": 1.0,
+  "quality_workers": 6,
+  "shard_rows": 512,
+  "r21": "/srv/aigc/DDA_data/eval/results/R21_adaptive_jpeg8_20261124",
+  "pilot_seed": 20261202,
+  "pilot_groups": 100,
+  "thresholds": [
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.075,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "search_anchors": [
+    99,
+    75,
+    50,
+    25,
+    8
+  ],
+  "online_batch": 48,
+  "upstream_module_sha256": {
+    "scripts/data.py": "9a15f40073e351868856d2adacf823dc774015276eaf477872ca074b88bd34a4",
+    "scripts/development.py": "1d1e7d68c81b27ae4c8e5aa484c562e8f221d246a2eb2db09fbfe51b772bc821",
+    "scripts/external.py": "a382c0a5e4e43d7ab8463921a57948de121496e3e4216b7dc275a211e346577a",
+    "scripts/pipeline.py": "500f6ec69e239a2dd4af9e12277095a995586443bca001ba84deb34d539730b1",
+    "scripts/preflight.py": "bdf71eec90775b5389da5bf4fcd7a1ad2638c9e1d2e17c0a42ed6780f882c7b9",
+    "scripts/r07_common.py": "652549465de71ec6a496d1a7f7cd504509afef88885fa8d46e42eb785d28cec1",
+    "scripts/report.py": "aed746cd3ec7a66acbc72fab6b84feec98d754d861e9cd20bc66d444b4a937f5",
+    "scripts/selection.py": "95b44b087f5ddfb3b69de0638ff1225d0ad0ef233349a676c1c44bc5cc60f6c8",
+    "scripts/statistics_r21.py": "98e13eb66c8179c1218b0bb2a2d6be952ed98b74e56f9bc976ec60eb6d948782"
+  }
+}

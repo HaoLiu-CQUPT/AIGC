@@ -1,0 +1,52 @@
+{
+  "experiment": "R09_A01_external_comparison_20261105",
+  "source": "/srv/aigc/DDA_data/eval/results/A01_aigc_official_full_test_20261020",
+  "external_source": "/srv/aigc/DDA_data/eval/results/A01_aigc_official_full_test_20261020",
+  "development": "/srv/aigc/DDA_data/eval/results/R09_dda_npr_r07_extension_20261105",
+  "old_framework": "/srv/aigc/DDA_data/eval/results/R05_dda_training_scale_20261026",
+  "detectors": {
+    "dda": 1024,
+    "npr": 512
+  },
+  "qualities": [
+    95,
+    90,
+    85,
+    80,
+    75,
+    70,
+    65,
+    60,
+    55,
+    50,
+    45,
+    40
+  ],
+  "seeds": [
+    20261014,
+    20261015,
+    20261016
+  ],
+  "variants": [
+    "single_j80",
+    "tcn12_bce"
+  ],
+  "primary_variant": "tcn12_bce",
+  "primary_seed": 20261014,
+  "model_selection": "use already-frozen development best_bacc.pt only; no selection or refit in external stage",
+  "operating_point": "fixed probability 0.5, strict fake logit>0; no calibration",
+  "gpu_pool": [
+    5,
+    6
+  ],
+  "smoke_images": 16,
+  "minimum_common_coverage": 0.99,
+  "jpeg": {
+    "subsampling": 2,
+    "optimize": false,
+    "progressive": false,
+    "independent_from_same_aligned_x": true
+  },
+  "comparison": "same effective A01 images, native full original-head baseline and frozen R05 50k old framework, per generator/MACRO/ALL, all seven variants and three seeds",
+  "scope": "AIGCDetectBenchmark already seen; no GenImage or Synthbuster in this stage"
+}

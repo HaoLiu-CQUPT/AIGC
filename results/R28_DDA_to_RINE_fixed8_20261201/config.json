@@ -1,0 +1,10 @@
+{
+  "upstream": "R21_adaptive_jpeg8_20261124",
+  "source_detector": "dda",
+  "target_detector": "rine4",
+  "variant": "fixed",
+  "seeds": [20261014, 20261015, 20261016],
+  "scopes": ["dda_validation", "a01", "genimage"],
+  "threshold_logit": 0,
+  "batch_size": 512
+}
