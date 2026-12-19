@@ -7,6 +7,7 @@
 !*.md
 !config.json
 !protocol_config.json
+!requirements.txt
 __pycache__/
 .venv/
 venv/
